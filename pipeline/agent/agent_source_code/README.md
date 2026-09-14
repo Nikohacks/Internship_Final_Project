@@ -33,4 +33,4 @@ The default configuration enables both outputs:
 
 Disable either output by setting `enabled: false`, or add another output entry with the same supported type.
 
-The input supports `system` and `Security` channels, a polling interval, lookback window, tag, and the rendered text field name. The YAML parser supports this documented agent schema without external Go dependencies.
+The input supports `system` and `Security` channels, a polling interval, startup lookback window, tag, and the rendered text field name. After startup, the agent tracks each channel's Windows `EventRecordID` and queries records after the last one seen. This prevents events generated while the workstation is locked, sleeping, or the process is temporarily paused from being lost. The YAML parser supports this documented agent schema without external Go dependencies.
