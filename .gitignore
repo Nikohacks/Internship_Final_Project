@@ -1,10 +1,146 @@
-venv
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+vendor/
+.bundle/
+
+# Build outputs
+frontend/dist/
+frontend/build/
+backend/build/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+.env.example
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+*.sublime-project
 .claude
-*/node_modules
-*/.env
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Local development files & helper scripts (DO NOT TRACK)
+local-files/
+*.bak
+*.tmp
+.backup/
+
+# ALL LOCAL HELP FILES - DO NOT COMMIT (keep only production docs)
+*.md
+!README.md
+!AGENT_SETUP.md
+!TROUBLESHOOTING.md
+
+# VictoriaLogs setup & downloads - DO NOT TRACK
+victoria-logs-setup.ps1
+victoria-logs-download.ps1
+victorialogs-*.ps1
+*victoria*.md
+!TROUBLESHOOTING.md
+
+# Frontend local helpers
+frontend/CLEANUP.ps1
+frontend/QUICK_START.txt
+frontend/setup-*.ps1
+frontend/START_STACK.bat
+
+# Backend local helpers
+backend/populate_alerts.py
+backend/populate_*.py
+backend/debug_*.py
+backend/test_db.py
+backend/CLEANUP.ps1
+backend/*.md
+backend/populate*.md
+backend/guide*.md
+backend/*_guide.md
+
+# Root level helpers
+CLEANUP.ps1
+QUICK_START.txt
+setup-*.ps1
+START_STACK.bat
+push.ps1
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+backend/alerts.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# VictoriaLogs & monitoring stack local data
+victorialogs-data/
+C:\victorialogs-data
+victoria-logs-data/
 pipeline/fluentd
 pipeline/victoria-logs
 pipeline/Vmalert
-__pycache__
-*/data
-frontend
+pipeline/data
+
+# Temporary files
+.AppleDouble
+.LSOverride
+*.swp
+*~
+.vscode-server
+.vscode-server-insiders
+
+# Frontend
+.cache
+.next
+out/
+.nuxt
+dist/
+*.onnx
+
+# Testing
+coverage/
+.nyc_output/
+
+# Cache & build
+.cache/
+.parcel-cache
+.eslintcache
+*.tsbuildinfo
+
+# Optional npm cache
+.npm
+
+# Output of npm pack
+*.tgz
+
+# Yarn workspace files
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# Local overrides
+.local
+local/

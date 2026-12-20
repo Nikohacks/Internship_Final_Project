@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func
 from datetime import datetime, timezone
 from typing import List, Dict, Any, Optional
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 import logging
 import json
 import os
@@ -32,7 +32,7 @@ LOG_LEVEL_SEVERITY = {
 # --- CORS Middleware (for React) ---
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # React default port
+    allow_origins=["http://localhost:3000", "http://localhost:5173", "http://127.0.0.1:5173"],  # React ports
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -59,6 +59,17 @@ class AlertResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+    @field_validator('labels', 'annotations', mode='before')
+    @classmethod
+    def parse_json_fields(cls, v):
+        """Parse JSON strings to dicts if needed."""
+        if isinstance(v, str):
+            try:
+                return json.loads(v)
+            except (json.JSONDecodeError, TypeError):
+                return {}
+        return v or {}
 
 
 class AlertStatusUpdate(BaseModel):

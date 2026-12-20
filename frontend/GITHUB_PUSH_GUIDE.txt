@@ -1,0 +1,232 @@
+╔════════════════════════════════════════════════════════════════╗
+║        PUSH TO GITHUB - COMPLETE GUIDE                        ║
+╚════════════════════════════════════════════════════════════════╝
+
+STEP 1: RUN CLEANUP
+──────────────────
+
+Open PowerShell in project root:
+
+  cd c:\Users\NADX\Desktop\insa\Internship_Final_Project
+  .\frontend\CLEANUP.ps1
+
+This will:
+  ✓ Remove unnecessary .md files
+  ✓ Create .gitignore
+  ✓ Show git status
+
+
+STEP 2: VERIFY CHANGES
+──────────────────────
+
+Check what will be committed:
+
+  git status
+
+You should see:
+  ✓ Modified: frontend/src/* (all your code)
+  ✓ Modified: backend/* (API code)
+  ✓ New: .gitignore
+
+You should NOT see:
+  ✗ local-files/
+  ✗ *.db files
+  ✗ node_modules/
+  ✗ __pycache__/
+
+
+STEP 3: CREATE FEATURE BRANCH
+──────────────────────────────
+
+  git checkout -b feat/sentinel-soc-dashboard
+
+
+STEP 4: STAGE ALL CHANGES
+──────────────────────────
+
+  git add -A
+
+
+STEP 5: COMMIT WITH PROFESSIONAL MESSAGE
+──────────────────────────────────────────
+
+Option A - Quick commit:
+
+  git commit -m "feat: implement comprehensive SOC dashboard with real-time monitoring"
+
+Option B - Full commit (recommended):
+
+Copy the message from: frontend/PR_MESSAGE.md
+
+Then run:
+
+  git commit -m "feat: implement comprehensive SOC dashboard..."
+
+(Paste the full professional message)
+
+
+STEP 6: VERIFY COMMIT
+─────────────────────
+
+  git log --oneline -3
+
+Should show your new commit at the top.
+
+
+STEP 7: PUSH TO GITHUB
+──────────────────────
+
+If remote not configured:
+
+  git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
+
+Push the feature branch:
+
+  git push -u origin feat/sentinel-soc-dashboard
+
+
+STEP 8: CREATE PULL REQUEST ON GITHUB
+──────────────────────────────────────
+
+1. Go to: https://github.com/YOUR-USERNAME/YOUR-REPO
+
+2. Click "Compare & pull request" (should appear after push)
+
+3. Fill in:
+   
+   Title:
+   "feat: Implement Comprehensive SOC Dashboard with Real-Time Alert Monitoring"
+   
+   Description:
+   Copy from: frontend/PR_MESSAGE.md
+
+4. Click "Create pull request"
+
+
+COMPLETE COMMANDS
+──────────────────
+
+Copy and paste these commands in order:
+
+# 1. Cleanup
+cd c:\Users\NADX\Desktop\insa\Internship_Final_Project
+.\frontend\CLEANUP.ps1
+
+# 2. Create branch
+git checkout -b feat/sentinel-soc-dashboard
+
+# 3. Stage
+git add -A
+
+# 4. Commit (use message from PR_MESSAGE.md)
+git commit -m "feat: implement comprehensive SOC dashboard..."
+
+# 5. Push
+git push -u origin feat/sentinel-soc-dashboard
+
+
+WHAT GETS COMMITTED
+────────────────────
+
+✓ Frontend React code (src/)
+✓ Backend FastAPI code
+✓ Configuration files
+✓ Dependencies (package.json, requirements.txt)
+✓ .gitignore
+
+✗ NOT committed:
+✗ node_modules/
+✗ __pycache__/
+✗ .env files
+✗ database files (*.db)
+✗ local-files/
+✗ Setup scripts (.ps1, .bat, .md guides)
+
+
+GITHUB PR TEMPLATE
+───────────────────
+
+Title:
+  feat: Implement Comprehensive SOC Dashboard with Real-Time Alert Monitoring
+
+Description:
+  ## Overview
+  
+  This PR implements a production-ready SOC dashboard with real-time Windows 
+  Security event monitoring, professional UI/UX, and comprehensive alert management.
+  
+  ## Features
+  - React frontend with dark/light mode
+  - Secure authentication system
+  - Multi-language support (English/Amharic)
+  - Real-time alert monitoring
+  - Professional responsive design
+  - FastAPI backend
+  - Windows event integration
+  
+  ## Changes
+  - Implemented complete frontend application
+  - Added backend API for alert management
+  - Integrated Windows Security event collection
+  - Added authentication and authorization
+  - Implemented dark/light mode and language support
+  - Removed unnecessary files and configured .gitignore
+  
+  ## Testing
+  - Verified all pages accessible
+  - Tested authentication flow
+  - Tested dark/light mode toggle
+  - Tested language switching
+  - Verified responsive design
+  - Confirmed alert collection working
+
+
+AFTER PUSH
+───────────
+
+You can:
+
+1. View your PR on GitHub
+2. Add descriptions and labels
+3. Request reviewers
+4. Add milestones
+5. Link to issues
+
+
+TROUBLESHOOTING
+────────────────
+
+"repository not found":
+  → Set correct remote: git remote set-url origin <correct-url>
+
+"Permission denied":
+  → Check GitHub SSH keys or use HTTPS with token
+
+"Branch already exists":
+  → Use different branch name or delete existing
+  → git branch -d feat/sentinel-soc-dashboard
+
+"Nothing to commit":
+  → Run: git status
+  → Add changes: git add -A
+  → Try commit again
+
+
+FINAL CHECKLIST
+────────────────
+
+Before pushing:
+  [ ] Run cleanup script
+  [ ] Check git status (no unwanted files)
+  [ ] Create feature branch
+  [ ] Stage all changes
+  [ ] Commit with professional message
+  [ ] Push to GitHub
+  [ ] Create PR on GitHub
+  [ ] Add PR description
+
+
+YOU'RE ALL SET! 🚀
+
+Your Sentinel SOC Dashboard is ready for GitHub!
+Good luck with your PR! 🎉

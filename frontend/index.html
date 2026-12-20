@@ -1,12 +1,29 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/shield.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alert Dashboard</title>
+    <meta name="description" content="Sentinel - Security Operations Center Dashboard" />
+    <title>Sentinel | Security Operations</title>
+    <script>
+      // Initialize theme before React mounts
+      (function() {
+        try {
+          const theme = localStorage.getItem('sentinel-theme') || 
+                       (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          const html = document.documentElement;
+          
+          // Apply theme class
+          html.classList.add(theme);
+        } catch (e) {
+          console.error('Theme init error:', e);
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

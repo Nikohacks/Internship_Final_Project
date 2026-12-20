@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # Fluentd - Log aggregator and normalizer
+  fluentd:
+    image: fluent/fluentd:v1.16-1
+    container_name: fluentd
+    ports:
+      - "22424:22424"  # Forward protocol from agents
+      - "22425:22425"  # Additional forward port
+    volumes:
+      - ./configs/fluentd-configuration:/fluentd/etc
+    command: fluentd -c /fluentd/etc/conf.conf
+    networks:
+      - monitoring
+    restart: unless-stopped
+
+  # VictoriaLogs - Log storage and query engine
+  victorialogs:
+    image: victoriametrics/victoria-logs:latest
+    container_name: victorialogs
+    ports:
+      - "9428:9428"  # HTTP API
+    volumes:
+      - ./pipeline/victoria-logs:/victoria-logs-data
+    command:
+      - '--storageDataPath=/victoria-logs-data'
+      - '--httpListenAddr=:9428'
+    networks:
+      - monitoring
+    restart: unless-stopped
+
+  # VMAlert - Alert engine with Sigma rules
+  vmalert:
+    image: victoriametrics/vmalert:latest
+    container_name: vmalert
+    ports:
+      - "8880:8880"  # Web UI
+    volumes:
+      - ./configs/vmalert-rules:/etc/alerts
+    command:
+      - '--datasource.url=http://victorialogs:9428'
+      - '--notifier.url=http://host.docker.internal:8000/api/v2/alerts'
+      - '--rule=/etc/alerts/*.yml'
+      - '--evaluationInterval=10s'
+      - '--httpListenAddr=:8880'
+    networks:
+      - monitoring
+    depends_on:
+      - victorialogs
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # Allow access to host machine
+
+networks:
+  monitoring:
+    driver: bridge
+
+volumes:
+  victoria-logs-data:
